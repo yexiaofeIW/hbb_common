@@ -1085,6 +1085,9 @@ impl Config {
                 .next()
                 .unwrap_or_default();
         }
+        if rendezvous_server.is_empty() {
+            return rendezvous_server;
+        }
         if !rendezvous_server.contains(':') {
             rendezvous_server = format!("{rendezvous_server}:{RENDEZVOUS_PORT}");
         }
@@ -1115,7 +1118,7 @@ impl Config {
                 return ss;
             }
         }
-        return RENDEZVOUS_SERVERS.iter().map(|x| x.to_string()).collect();
+        Vec::new()
     }
 
     pub fn reset_online() {
